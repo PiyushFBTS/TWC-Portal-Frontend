@@ -3,15 +3,19 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Alert } from '@/components/ui/alert';
+import { Skeleton } from '@/components/ui/loading';
 import { Field } from '@/components/ui/field';
 import { PageHeader } from '@/components/ui/page-header';
 import { SearchSelect } from '@/components/ui/search-select';
-import { Skeleton } from '@/components/ui/loading';
 import { Pager, Table, type TableColumn } from '@/components/ui/table';
 import { api } from '@/lib/api';
 import { formatDate, formatDateTime } from '@/lib/format';
 import { useDebounced } from '@/lib/hooks';
-import { type PostingLogPage, type PostingLogView, type PostingOutcome, POSTING_OUTCOMES } from '@/lib/shared';
+import {
+  type PostingCallPage, type PostingCallView, type PostingLogPage, type PostingLogView, type PostingOutcome, POSTING_OUTCOMES,
+} from '@/lib/shared';
+
+type View = 'documents' | 'calls';
 
 const OUTCOME_LABEL: Record<PostingOutcome, string> = { saved: 'Saved', updated: 'Updated', rejected: 'Rejected' };
 const OUTCOME_STYLE: Record<PostingOutcome, string> = {
@@ -20,8 +24,9 @@ const OUTCOME_STYLE: Record<PostingOutcome, string> = {
   rejected: 'bg-danger-soft text-danger',
 };
 const KIND_LABEL: Record<PostingLogView['kind'], string> = { SALES_POST: 'Sales post', PHYSICAL: 'Physical' };
+const ENDPOINT_LABEL: Record<PostingCallView['endpoint'], string> = { 'sales-postings': 'Sales postings', 'physical-postings': 'Physical postings' };
 
-const COLUMNS: TableColumn<PostingLogView>[] = [
+const DOCUMENT_COLUMNS: TableColumn<PostingLogView>[] = [
   { header: 'Received', cell: (r) => <span className="whitespace-nowrap">{formatDateTime(r.receivedAt)}</span> },
   { header: 'Store', cell: (r) => r.storeCode ?? '–' },
   { header: 'Business date', cell: (r) => <span className="whitespace-nowrap">{formatDate(r.businessDate)}</span> },
@@ -41,7 +46,41 @@ const COLUMNS: TableColumn<PostingLogView>[] = [
   },
 ];
 
-export default function PostingLogPage() {
+/** 2xx is accepted; other codes are shown with the code so a store system's failures are easy to spot. */
+function statusBadge(code: number) {
+  const style = code < 300 ? 'bg-success-soft text-success' : code < 500 ? 'bg-warning-soft text-warning' : 'bg-danger-soft text-danger';
+  const label = code < 300 ? 'Accepted' : code < 500 ? 'Rejected' : 'Server error';
+  return (
+    <span className={`inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${style}`}>
+      {code} · {label}
+    </span>
+  );
+}
+
+const CALL_COLUMNS: TableColumn<PostingCallView>[] = [
+  { header: 'Received', cell: (r) => <span className="whitespace-nowrap">{formatDateTime(r.receivedAt)}</span> },
+  {
+    header: 'Endpoint',
+    cell: (r) => (
+      <div>
+        <p>{ENDPOINT_LABEL[r.endpoint]}</p>
+        <p className="font-mono text-xs text-slate-500">/{r.endpoint}</p>
+      </div>
+    ),
+  },
+  { header: 'Status', cell: (r) => statusBadge(r.httpStatus) },
+  { header: 'Documents', cell: (r) => <span className="tabular-nums">{r.batchSize}</span> },
+  { header: 'Saved', cell: (r) => <span className="tabular-nums">{r.saved}</span> },
+  { header: 'Updated', cell: (r) => <span className="tabular-nums">{r.updated}</span> },
+  { header: 'Rejected', cell: (r) => <span className="tabular-nums">{r.rejected}</span> },
+  { header: 'Time', cell: (r) => <span className="tabular-nums">{r.durationMs} ms</span> },
+  { header: 'From', cell: (r) => <span title={r.userAgent ?? undefined} className="font-mono text-xs">{r.ip ?? '–'}</span> },
+  { header: 'Error', cell: (r) => (r.errorMessage ? <span className="block max-w-xs text-xs text-slate-600">{r.errorMessage}</span> : '–') },
+];
+
+const tile = 'rounded-card border border-slate-200 bg-surface p-4 shadow-card';
+
+function DocumentsView() {
   const [search, setSearch] = useState('');
   const [outcome, setOutcome] = useState<'' | PostingOutcome>('');
   const [from, setFrom] = useState('');
@@ -60,11 +99,6 @@ export default function PostingLogPage() {
 
   return (
     <>
-      <PageHeader
-        title="Posting log"
-        description="Every document the store systems sent, with its store, date and result. A rejected document shows why it was not saved."
-      />
-
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
         {POSTING_OUTCOMES.map((o) => (
           <button
@@ -75,9 +109,7 @@ export default function PostingLogPage() {
               setOutcome(outcome === o ? '' : o);
               setPage(1);
             }}
-            className={`rounded-card border bg-surface p-4 text-left shadow-card transition-colors hover:bg-slate-50 ${
-              outcome === o ? 'border-brand' : 'border-slate-200'
-            }`}
+            className={`${tile} text-left transition-colors hover:bg-slate-50 ${outcome === o ? 'border-brand' : ''}`}
           >
             <p className="text-sm text-slate-600">{OUTCOME_LABEL[o]}</p>
             <p className="mt-1 text-2xl font-semibold tabular-nums">{counts ? counts[o] : <Skeleton className="h-7 w-12" />}</p>
@@ -108,28 +140,7 @@ export default function PostingLogPage() {
             }}
           />
         </div>
-        <div className="w-40">
-          <Field
-            label="From"
-            type="date"
-            value={from}
-            onChange={(e) => {
-              setFrom(e.target.value);
-              setPage(1);
-            }}
-          />
-        </div>
-        <div className="w-40">
-          <Field
-            label="To"
-            type="date"
-            value={to}
-            onChange={(e) => {
-              setTo(e.target.value);
-              setPage(1);
-            }}
-          />
-        </div>
+        <DateRange from={from} to={to} onFrom={(v) => { setFrom(v); setPage(1); }} onTo={(v) => { setTo(v); setPage(1); }} />
       </div>
 
       {log.error && (
@@ -139,16 +150,144 @@ export default function PostingLogPage() {
       )}
       {(log.isLoading || log.data) && (
         <>
-          <Table
-            caption="Posting log"
-            columns={COLUMNS}
-            rows={log.data?.data ?? []}
-            loading={log.isLoading}
-            empty="No documents match these filters."
-          />
+          <Table caption="Posting log" columns={DOCUMENT_COLUMNS} rows={log.data?.data ?? []} loading={log.isLoading} empty="No documents match these filters." />
           {log.data && <Pager page={page} pageSize={log.data.pageSize} total={log.data.total} onChange={setPage} />}
         </>
       )}
+    </>
+  );
+}
+
+function CallsView() {
+  const [kind, setKind] = useState('');
+  const [status, setStatus] = useState('');
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  const [page, setPage] = useState(1);
+
+  const params = new URLSearchParams({ page: String(page) });
+  if (from) params.set('from', from);
+  if (to) params.set('to', to);
+  if (kind) params.set('kind', kind);
+  if (status) params.set('status', status);
+  const query = `/posting-log/calls?${params}`;
+  const calls = useQuery({ queryKey: ['posting-calls', query], queryFn: () => api<PostingCallPage>(query), placeholderData: keepPreviousData });
+  const counts = calls.data?.counts;
+  const totals: [string, number | undefined][] = [
+    ['Calls', counts?.calls],
+    ['Failed calls', counts?.failed],
+    ['Documents saved or updated', counts ? counts.saved + counts.updated : undefined],
+    ['Documents rejected', counts?.rejected],
+  ];
+
+  return (
+    <>
+      <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {totals.map(([label, value]) => (
+          <div key={label} className={tile}>
+            <p className="text-sm text-slate-600">{label}</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums">{value ?? <Skeleton className="h-7 w-12" />}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mb-4 flex flex-wrap items-end gap-3">
+        <div className="w-full sm:w-56">
+          <SearchSelect
+            ariaLabel="Endpoint"
+            options={[
+              { value: '', label: 'Sales and physical' },
+              { value: 'SALES_POST', label: 'Sales postings' },
+              { value: 'PHYSICAL', label: 'Physical postings' },
+            ]}
+            value={kind}
+            onChange={(next) => {
+              setKind(next);
+              setPage(1);
+            }}
+          />
+        </div>
+        <div className="w-full sm:w-56">
+          <SearchSelect
+            ariaLabel="Status"
+            options={[
+              { value: '', label: 'All calls' },
+              { value: 'ok', label: 'Accepted only' },
+              { value: 'failed', label: 'Failed only' },
+            ]}
+            value={status}
+            onChange={(next) => {
+              setStatus(next);
+              setPage(1);
+            }}
+          />
+        </div>
+        <DateRange from={from} to={to} onFrom={(v) => { setFrom(v); setPage(1); }} onTo={(v) => { setTo(v); setPage(1); }} />
+      </div>
+
+      {calls.error && (
+        <div className="mb-3">
+          <Alert>{calls.error.message}</Alert>
+        </div>
+      )}
+      {(calls.isLoading || calls.data) && (
+        <>
+          <Table caption="Posting API calls" columns={CALL_COLUMNS} rows={calls.data?.data ?? []} loading={calls.isLoading} empty="No calls match these filters." />
+          {calls.data && <Pager page={page} pageSize={calls.data.pageSize} total={calls.data.total} onChange={setPage} />}
+        </>
+      )}
+    </>
+  );
+}
+
+function DateRange({ from, to, onFrom, onTo }: { from: string; to: string; onFrom: (v: string) => void; onTo: (v: string) => void }) {
+  return (
+    <>
+      <div className="w-40">
+        <Field label="From" type="date" value={from} onChange={(e) => onFrom(e.target.value)} />
+      </div>
+      <div className="w-40">
+        <Field label="To" type="date" value={to} onChange={(e) => onTo(e.target.value)} />
+      </div>
+    </>
+  );
+}
+
+export default function PostingLogPage() {
+  const [view, setView] = useState<View>('documents');
+  const tabs: { id: View; label: string }[] = [
+    { id: 'documents', label: 'Documents' },
+    { id: 'calls', label: 'API calls' },
+  ];
+
+  return (
+    <>
+      <PageHeader
+        title="Posting log"
+        description={
+          view === 'documents'
+            ? 'Every document the store systems sent, with its store, date and result. A rejected document shows why it was not saved.'
+            : 'Every call to the sales and physical posting endpoints: when it came, from where, how many documents it carried and what happened.'
+        }
+      />
+
+      <div role="group" aria-label="View" className="mb-4 inline-flex w-fit rounded-lg bg-slate-100 p-1">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            aria-pressed={view === tab.id}
+            onClick={() => setView(tab.id)}
+            className={`min-h-9 rounded-md px-4 text-sm font-medium transition-colors ${
+              view === tab.id ? 'bg-surface text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {view === 'documents' ? <DocumentsView /> : <CallsView />}
     </>
   );
 }

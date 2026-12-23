@@ -110,6 +110,43 @@ export interface PostingLogView {
   userAgent: string | null;
 }
 
+/** Filters for the list of API calls. Dates are the days the call was received. */
+export const postingCallQuerySchema = pageQuerySchema.extend({
+  from: businessDateSchema.optional(),
+  to: businessDateSchema.optional(),
+  kind: z.enum(['SALES_POST', 'PHYSICAL']).optional(),
+  status: z.enum(['ok', 'failed']).optional(),
+});
+export type PostingCallQuery = z.output<typeof postingCallQuerySchema>;
+
+/** One call to a posting endpoint, as shown in the call log. */
+export interface PostingCallView {
+  id: string;
+  receivedAt: string;
+  endpoint: 'sales-postings' | 'physical-postings';
+  kind: 'SALES_POST' | 'PHYSICAL';
+  /** Documents sent in the call. */
+  batchSize: number;
+  /** 200 when the call was accepted, otherwise the error status (400, 500 and so on). */
+  httpStatus: number;
+  durationMs: number;
+  saved: number;
+  updated: number;
+  rejected: number;
+  errorMessage: string | null;
+  ip: string | null;
+  userAgent: string | null;
+}
+
+export interface PostingCallPage {
+  data: PostingCallView[];
+  page: number;
+  pageSize: number;
+  total: number;
+  /** Totals for the same dates, ignoring the status and kind filters. */
+  counts: { calls: number; failed: number; saved: number; updated: number; rejected: number };
+}
+
 export interface PostingLogPage {
   data: PostingLogView[];
   page: number;
