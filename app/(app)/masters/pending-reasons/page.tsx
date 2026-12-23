@@ -8,6 +8,7 @@ export default function PendingReasonsPage() {
   return (
     <MasterPage<PendingReasonView>
       title="Pending reasons"
+      description="Why an activity may be left pending. Each reason can apply to all activities or only to some."
       noun="reason"
       endpoint="pending-reasons"
       schema={pendingReasonSchema}

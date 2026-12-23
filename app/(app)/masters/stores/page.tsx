@@ -8,6 +8,7 @@ export default function StoresPage() {
   return (
     <MasterPage<StoreView>
       title="Stores"
+      description="Every store, its region and opening hours. Closing a store stops it counting as not reported."
       noun="store"
       endpoint="stores"
       schema={storeSchema}

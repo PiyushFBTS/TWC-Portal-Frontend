@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { ChangeList } from '@/components/change-list';
 import { Alert } from '@/components/ui/alert';
+import { Spinner } from '@/components/ui/loading';
 import { Dialog } from '@/components/ui/dialog';
 import { api } from '@/lib/api';
 import { formatDate, formatDateTime } from '@/lib/format';
@@ -42,7 +43,7 @@ export function DetailsDialog({ title, entry, onClose, children }: { title: stri
         <section>
           <h3 className="font-medium">History</h3>
           {history.error && <Alert>{history.error.message}</Alert>}
-          {history.isLoading && <p className="mt-1 text-slate-600">Loading…</p>}
+          {history.isLoading && <Spinner label="Loading history" className="mt-1" />}
           {history.data?.length === 0 && <p className="mt-1 text-slate-600">No changes recorded.</p>}
           <ol className="mt-2 space-y-3">
             {history.data?.map((row) => (

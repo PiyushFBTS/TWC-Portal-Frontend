@@ -8,6 +8,7 @@ import type { z } from 'zod';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
+import { PageHeader } from '@/components/ui/page-header';
 import { Pager, StatusBadge, Table, type TableColumn } from '@/components/ui/table';
 import { api, download } from '@/lib/api';
 import { useDebounced } from '@/lib/hooks';
@@ -22,6 +23,8 @@ interface Row {
 
 interface Props<V extends Row, R> {
   title: string;
+  /** One sentence on what this list is for. Shown under the title. */
+  description?: string;
   /** Singular, lower case: "store". */
   noun: string;
   /** API path, also used as the export file name. */
@@ -123,25 +126,28 @@ export function MasterPage<V extends Row, R = V>(props: Props<V, R>) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">{title}</h1>
-        <div className="flex flex-wrap gap-2">
-          {excel && (
-            <>
-              <Button variant="outline" disabled={exporting.isPending} onClick={() => exporting.mutate()}>
-                <Download size={16} aria-hidden /> Export
-              </Button>
-              <Button variant="outline" onClick={() => setOpen({ kind: 'import' })}>
-                <Upload size={16} aria-hidden /> Import
-              </Button>
-            </>
-          )}
-          {props.headerActions}
-          <Button onClick={() => setOpen({ kind: 'form' })}>
-            <Plus size={16} aria-hidden /> Add {noun}
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title={title}
+        description={props.description}
+        actions={
+          <>
+            {excel && (
+              <>
+                <Button variant="outline" disabled={exporting.isPending} onClick={() => exporting.mutate()}>
+                  <Download size={16} aria-hidden /> Export
+                </Button>
+                <Button variant="outline" onClick={() => setOpen({ kind: 'import' })}>
+                  <Upload size={16} aria-hidden /> Import
+                </Button>
+              </>
+            )}
+            {props.headerActions}
+            <Button onClick={() => setOpen({ kind: 'form' })}>
+              <Plus size={16} aria-hidden /> Add {noun}
+            </Button>
+          </>
+        }
+      />
 
       <div className="my-4 flex flex-wrap gap-3">
         <input
@@ -173,15 +179,16 @@ export function MasterPage<V extends Row, R = V>(props: Props<V, R>) {
           <Alert>{problem.message}</Alert>
         </div>
       )}
-      {list.isLoading && (
-        <p role="status" className="text-sm text-slate-600">
-          Loading…
-        </p>
-      )}
-      {list.data && (
+      {(list.isLoading || list.data) && (
         <>
-          <Table caption={title} columns={tableColumns} rows={list.data.data} empty={`No ${title.toLowerCase()} found.`} />
-          <Pager page={page} pageSize={list.data.pageSize} total={list.data.total} onChange={setPage} />
+          <Table
+            caption={title}
+            columns={tableColumns}
+            rows={list.data?.data ?? []}
+            loading={list.isLoading}
+            empty={`No ${title.toLowerCase()} found.`}
+          />
+          {list.data && <Pager page={page} pageSize={list.data.pageSize} total={list.data.total} onChange={setPage} />}
         </>
       )}
 

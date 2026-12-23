@@ -16,6 +16,7 @@ export default function ActivitiesPage() {
   return (
     <MasterPage<ActivityView>
       title="Activities"
+      description="The tasks expected at stores, how often they recur, and when they are due."
       noun="activity"
       endpoint="activities"
       schema={activitySchema}

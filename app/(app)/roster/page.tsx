@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Copy, X } from 'lucide-react';
 import { useState } from 'react';
 import { CopyDayDialog, CopyWeekDialog, nextWeekOf } from '@/components/roster/copy-dialogs';
 import { Alert } from '@/components/ui/alert';
+import { LoadingPanel } from '@/components/ui/loading';
 import { Button } from '@/components/ui/button';
 import { SearchSelect } from '@/components/ui/search-select';
 import { api } from '@/lib/api';
@@ -136,7 +137,7 @@ export default function RosterPage() {
           ))}
           <span className="sr-only">Actions</span>
         </div>
-        {roster.isLoading && <p className="p-6 text-center text-sm text-slate-600">Loading the roster…</p>}
+        {roster.isLoading && <LoadingPanel rows={7} label="Loading the roster" />}
         <ul className="divide-y divide-slate-200">
           {grid?.days.map((day) => (
             <DayRow

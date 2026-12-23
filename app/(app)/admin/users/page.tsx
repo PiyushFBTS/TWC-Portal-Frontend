@@ -36,6 +36,7 @@ export default function UsersPage() {
     <>
       <MasterPage<UserView, { user: UserView; temporaryPassword: string }>
         title="Users"
+        description="Who can sign in, what they can access, and temporary passwords for resets."
         noun="user"
         endpoint="users"
         schema={userSchema}

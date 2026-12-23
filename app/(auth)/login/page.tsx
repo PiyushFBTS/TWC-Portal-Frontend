@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { loginSchema, type LoginInput } from '@/lib/shared';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { Field } from '@/components/ui/field';
+import { Field, PasswordField } from '@/components/ui/field';
 import { api, appPath } from '@/lib/api';
 import { usePageMeta } from '@/lib/use-page-meta';
 
@@ -27,7 +27,7 @@ export default function LoginPage() {
       </div>
       {login.error && <Alert>{login.error.message}</Alert>}
       <Field label="Email" type="email" autoComplete="username" error={errors.email?.message} {...form.register('email')} />
-      <Field label="Password" type="password" autoComplete="current-password" error={errors.password?.message} {...form.register('password')} />
+      <PasswordField label="Password" autoComplete="current-password" error={errors.password?.message} {...form.register('password')} />
       <Button type="submit" className="w-full" disabled={login.isPending || login.isSuccess}>
         {login.isPending || login.isSuccess ? 'Signing in…' : 'Sign in'}
       </Button>

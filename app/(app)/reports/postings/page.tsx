@@ -4,6 +4,7 @@ import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
 import { Download, X } from 'lucide-react';
 import { useState } from 'react';
 import { Alert } from '@/components/ui/alert';
+import { LoadingPanel } from '@/components/ui/loading';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { PageHeader } from '@/components/ui/page-header';
@@ -155,11 +156,7 @@ export default function PostingsByUserPage() {
         </dl>
       )}
 
-      {summary.isLoading && (
-        <p role="status" className="text-sm text-slate-600">
-          Loading…
-        </p>
-      )}
+      {summary.isLoading && <LoadingPanel rows={5} label="Loading postings by user" />}
       {summary.data && (
         <Table caption="Postings by user" columns={USER_COLUMNS} rows={rows} empty="No postings in this range for the stores you can see." />
       )}
@@ -179,11 +176,7 @@ export default function PostingsByUserPage() {
               <Alert>{details.error.message}</Alert>
             </div>
           )}
-          {details.isLoading && (
-            <p role="status" className="text-sm text-slate-600">
-              Loading…
-            </p>
-          )}
+          {details.isLoading && <LoadingPanel rows={4} label="Loading documents" />}
           {details.data && (
             <>
               <Table caption={`Documents posted by ${nameOf(selected.user)}`} columns={DETAIL_COLUMNS} rows={details.data.data} empty="No documents for this user in this range." />

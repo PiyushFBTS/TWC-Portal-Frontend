@@ -8,7 +8,7 @@ import { changePasswordSchema } from '@/lib/shared';
 import { useSignOut } from '@/components/sign-out';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { Field } from '@/components/ui/field';
+import { PasswordField } from '@/components/ui/field';
 import { api, ApiError, appPath } from '@/lib/api';
 import { useMe } from '@/lib/use-me';
 import { usePageMeta } from '@/lib/use-page-meta';
@@ -44,9 +44,9 @@ export default function ChangePasswordPage() {
         )}
       </div>
       {change.error && <Alert>{change.error.message}</Alert>}
-      <Field label="Current password" type="password" autoComplete="current-password" error={errors.currentPassword?.message} {...form.register('currentPassword')} />
-      <Field label="New password (4+ characters)" type="password" autoComplete="new-password" error={errors.newPassword?.message} {...form.register('newPassword')} />
-      <Field label="Repeat new password" type="password" autoComplete="new-password" error={errors.confirm?.message} {...form.register('confirm')} />
+      <PasswordField label="Current password" autoComplete="current-password" error={errors.currentPassword?.message} {...form.register('currentPassword')} />
+      <PasswordField label="New password (4+ characters)" autoComplete="new-password" error={errors.newPassword?.message} {...form.register('newPassword')} />
+      <PasswordField label="Repeat new password" autoComplete="new-password" error={errors.confirm?.message} {...form.register('confirm')} />
       <Button type="submit" className="w-full" disabled={change.isPending || change.isSuccess}>
         {change.isPending || change.isSuccess ? 'Saving…' : 'Save password'}
       </Button>

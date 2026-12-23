@@ -5,6 +5,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ChangeList } from '@/components/change-list';
 import { Alert } from '@/components/ui/alert';
+import { PageHeader } from '@/components/ui/page-header';
 import { Pager, Table } from '@/components/ui/table';
 import { api } from '@/lib/api';
 import { recordName } from '@/lib/audit';
@@ -30,7 +31,7 @@ export default function AuditLogPage() {
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">Audit log</h1>
+      <PageHeader title="Audit log" description="Every change made in the portal, who made it and what changed." />
       <div className="my-4 flex flex-wrap gap-3 text-sm font-medium">
         <div className="min-w-56">
           <SearchSelect
@@ -51,16 +52,12 @@ export default function AuditLogPage() {
         </label>
       </div>
       {list.error && <Alert>{list.error.message}</Alert>}
-      {list.isLoading && (
-        <p role="status" className="text-sm text-slate-600">
-          Loading…
-        </p>
-      )}
-      {list.data && (
+      {(list.isLoading || list.data) && (
         <>
           <Table
             caption="Audit log"
-            rows={list.data.data}
+            rows={list.data?.data ?? []}
+            loading={list.isLoading}
             empty="No entries found."
             columns={[
               { header: 'When', cell: (r) => <span className="whitespace-nowrap">{formatDateTime(r.createdAt)}</span> },
@@ -70,7 +67,7 @@ export default function AuditLogPage() {
               { header: 'Changes', cell: (r) => <ChangeList oldData={r.oldData} newData={r.newData} /> },
             ]}
           />
-          <Pager page={page} pageSize={list.data.pageSize} total={list.data.total} onChange={setPage} />
+          {list.data && <Pager page={page} pageSize={list.data.pageSize} total={list.data.total} onChange={setPage} />}
         </>
       )}
     </>

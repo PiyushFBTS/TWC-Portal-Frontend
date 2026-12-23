@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { DayGrid } from '@/components/entries/day-grid';
 import { useDrafts } from '@/components/entries/drafts';
 import { Alert } from '@/components/ui/alert';
+import { LoadingPanel } from '@/components/ui/loading';
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/page-header';
 import { api } from '@/lib/api';
@@ -62,11 +63,7 @@ export default function MyDayPage() {
           </Button>
         </div>
       )}
-      {day.isLoading && (
-        <p role="status" className="text-sm text-slate-600">
-          Loading…
-        </p>
-      )}
+      {day.isLoading && <LoadingPanel rows={6} label="Loading the day" />}
       {day.data && <DayGrid key={date} day={day.data} />}
     </>
   );

@@ -7,6 +7,7 @@ import { SearchSelect } from '@/components/ui/search-select';
 import { type Resolver, useForm } from 'react-hook-form';
 import type { z } from 'zod';
 import { Alert } from '@/components/ui/alert';
+import { Spinner } from '@/components/ui/loading';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { api, ApiError } from '@/lib/api';
@@ -189,7 +190,11 @@ function CheckList({ field, value, error, onChange }: { field: FieldSpec; value:
     <fieldset>
       <legend className="text-sm font-medium">{field.label}</legend>
       <div className="mt-1.5 max-h-44 overflow-y-auto rounded-md border border-slate-300 px-3 py-1">
-        {options.isLoading && <p className="py-2 text-sm text-slate-600">Loading…</p>}
+        {options.isLoading && (
+          <div className="py-2">
+            <Spinner label="Loading choices" />
+          </div>
+        )}
         {options.data && shown.length === 0 && <p className="py-2 text-sm text-slate-600">Nothing to choose from yet.</p>}
         {shown.map((o) => (
           <label key={o.id} className="flex min-h-10 items-center gap-3 text-sm">

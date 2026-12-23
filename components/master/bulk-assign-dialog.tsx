@@ -3,6 +3,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Alert } from '@/components/ui/alert';
+import { Spinner } from '@/components/ui/loading';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Field } from '@/components/ui/field';
@@ -141,7 +142,11 @@ export function BulkAssignDialog({ today, onClose }: { today: string; onClose: (
               className="mb-2 h-11 w-full rounded-md border border-slate-300 bg-surface px-3 text-base"
             />
             <div className="max-h-72 overflow-auto rounded-md border border-slate-300">
-              {stores.isLoading && <p className="p-3 text-sm text-slate-600">Loading stores…</p>}
+              {stores.isLoading && (
+                <div className="p-3">
+                  <Spinner label="Loading stores" />
+                </div>
+              )}
               {stores.data && groups.length === 0 && <p className="p-3 text-sm text-slate-600">No store matches.</p>}
               {groups.map(([region, list]) => (
                 <div key={region}>

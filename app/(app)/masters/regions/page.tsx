@@ -7,6 +7,7 @@ export default function RegionsPage() {
   return (
     <MasterPage<RegionView>
       title="Regions"
+      description="Groups of stores. Managers and viewers only see the stores in their regions."
       noun="region"
       endpoint="regions"
       schema={regionSchema}

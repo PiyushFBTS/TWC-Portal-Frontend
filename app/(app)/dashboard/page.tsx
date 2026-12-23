@@ -3,6 +3,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { type ReactNode, useState } from 'react';
 import { Alert } from '@/components/ui/alert';
+import { LoadingPanel, Skeleton } from '@/components/ui/loading';
 import { Field } from '@/components/ui/field';
 import { Select } from '@/components/ui/inputs';
 import { Table, type TableColumn } from '@/components/ui/table';
@@ -134,9 +135,14 @@ export default function DashboardPage() {
         </div>
       )}
       {dash.isLoading && (
-        <p role="status" className="mt-4 text-sm text-slate-600">
-          Loading…
-        </p>
+        <div className="mt-4 space-y-4">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Skeleton key={i} className="h-24 rounded-card" />
+            ))}
+          </div>
+          <LoadingPanel rows={4} label="Loading the dashboard" />
+        </div>
       )}
 
       {view && k && (

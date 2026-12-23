@@ -4,6 +4,7 @@ import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
 import { Download } from 'lucide-react';
 import { useState } from 'react';
 import { Alert } from '@/components/ui/alert';
+import { LoadingPanel } from '@/components/ui/loading';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { PageHeader } from '@/components/ui/page-header';
@@ -85,11 +86,7 @@ export default function NotReportedPage() {
           <Alert>{(list.error ?? exporting.error)?.message}</Alert>
         </div>
       )}
-      {list.isLoading && (
-        <p role="status" className="text-sm text-slate-600">
-          Loading…
-        </p>
-      )}
+      {list.isLoading && <LoadingPanel rows={6} label="Loading the report" />}
       {list.data && (
         <>
           <Table caption="Not reported" columns={COLUMNS} rows={list.data.data} empty="Everything due in this range has been reported." />

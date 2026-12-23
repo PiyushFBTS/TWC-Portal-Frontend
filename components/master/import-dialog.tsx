@@ -3,6 +3,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Alert } from '@/components/ui/alert';
+import { Spinner } from '@/components/ui/loading';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { api } from '@/lib/api';
@@ -51,7 +52,7 @@ export function ImportDialog({ title, endpoint, keyLabel, onClose }: { title: st
             </label>
           </>
         )}
-        {run.isPending && <p role="status">{run.variables.save ? 'Importing…' : 'Checking the file…'}</p>}
+        {run.isPending && <Spinner text={run.variables.save ? 'Importing…' : 'Checking the file…'} />}
         {run.error && <Alert>{run.error.message}</Alert>}
         {result && result.errors.length > 0 && (
           <div>

@@ -9,6 +9,7 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Field } from '@/components/ui/field';
+import { PageHeader } from '@/components/ui/page-header';
 import { Table } from '@/components/ui/table';
 import { api } from '@/lib/api';
 import { formatDateTime } from '@/lib/format';
@@ -21,7 +22,7 @@ export default function SettingsPage() {
   const settings = useQuery({ queryKey: ['settings'], queryFn: () => api<Settings>('/settings') });
   return (
     <>
-      <h1 className="text-2xl font-semibold">Settings</h1>
+      <PageHeader title="Settings" description="How far back entries can be dated, when pending items escalate, the daily reminder time, and closing months." />
       {settings.error && <Alert>{settings.error.message}</Alert>}
       {settings.data && <SettingsForm values={settings.data} />}
       <Months />

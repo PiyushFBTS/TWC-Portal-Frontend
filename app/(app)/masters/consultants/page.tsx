@@ -7,6 +7,7 @@ export default function ConsultantsPage() {
   return (
     <MasterPage<ConsultantView>
       title="Consultants"
+      description="The people who carry out activities at stores. Each one can be given a login on the Users page."
       noun="consultant"
       endpoint="consultants"
       schema={consultantSchema}

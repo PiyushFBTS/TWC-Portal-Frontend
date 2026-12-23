@@ -3,6 +3,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { type FormEvent, useState } from 'react';
 import { Alert } from '@/components/ui/alert';
+import { Spinner } from '@/components/ui/loading';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { api } from '@/lib/api';
@@ -179,7 +180,7 @@ export function CopyWeekDialog({
         <HalfChoices value={halves} onChange={setHalves} />
 
         <div className="space-y-2 text-sm">
-          {!same && target.isLoading && <p className="text-slate-600">Checking the target week…</p>}
+          {!same && target.isLoading && <Spinner text="Checking the target week…" />}
           {!same && !target.isLoading && existing > 0 && (
             <p className="rounded-md border border-amber-300 bg-amber-50 p-3 text-amber-950">
               {existing} {existing === 1 ? 'half' : 'halves'} in that week already have names. They will be replaced.

@@ -17,6 +17,7 @@ export default function AssignmentsPage() {
     <>
       <MasterPage<AssignmentView, AssignmentBatchResult>
         title="Assignments"
+        description="Which consultant covers which store, and from which date. Ending an assignment lets someone else take over."
         noun="assignment"
         endpoint="assignments"
         schema={assignmentSchema}

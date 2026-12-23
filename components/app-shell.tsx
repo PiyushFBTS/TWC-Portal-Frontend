@@ -19,7 +19,7 @@ import { Button } from './ui/button';
 
 const APP_NAME = SITE_NAME;
 const VERSION = 'v1.0';
-const COMPANY = 'Third Wave Coffee';
+const COMPANY = 'Flamboyant Technologies PVT LTD';
 
 const initialsOf = (name: string) =>
   name

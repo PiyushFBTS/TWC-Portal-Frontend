@@ -2,6 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { Alert } from '@/components/ui/alert';
+import { Spinner } from '@/components/ui/loading';
 import { Dialog } from '@/components/ui/dialog';
 import { api } from '@/lib/api';
 import { formatDate, formatDateTime } from '@/lib/format';
@@ -20,7 +21,7 @@ export function TimelineDialog({ title, storeId, onClose }: { title: string; sto
       <div className="space-y-3 text-sm">
         <p className="text-slate-600">The latest 200 changes at this store, newest first.</p>
         {rows.error && <Alert>{rows.error.message}</Alert>}
-        {rows.isLoading && <p className="text-slate-600">Loading…</p>}
+        {rows.isLoading && <Spinner label="Loading changes" />}
         {rows.data?.length === 0 && <p className="text-slate-600">No changes yet.</p>}
         <ol className="space-y-3">
           {rows.data?.map((row) => (

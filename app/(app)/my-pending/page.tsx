@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { DetailsDialog } from '@/components/entries/details-dialog';
 import { ResolveDialog } from '@/components/entries/resolve-dialog';
 import { Alert } from '@/components/ui/alert';
+import { LoadingPanel } from '@/components/ui/loading';
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/page-header';
 import { Pager } from '@/components/ui/table';
@@ -52,11 +53,7 @@ export default function MyPendingPage() {
         className="my-4 h-11 w-full rounded-md border border-slate-300 bg-surface px-3 sm:w-72"
       />
       {list.error && <Alert>{list.error.message}</Alert>}
-      {list.isLoading && (
-        <p role="status" className="text-sm text-slate-600">
-          Loading…
-        </p>
-      )}
+      {list.isLoading && <LoadingPanel rows={6} label="Loading pending items" />}
       {list.data && (
         <>
           {list.data.total === 0 && (

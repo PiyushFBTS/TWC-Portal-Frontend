@@ -5,6 +5,7 @@ import { Download } from 'lucide-react';
 import { useState } from 'react';
 import { MatrixLegend, MonthlyMatrix } from '@/components/reports/monthly-matrix';
 import { Alert } from '@/components/ui/alert';
+import { LoadingPanel } from '@/components/ui/loading';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { PageHeader } from '@/components/ui/page-header';
@@ -83,11 +84,7 @@ export default function MonthlyReportPage() {
         <MatrixLegend />
       </div>
       {matrix.error && <Alert>{matrix.error.message}</Alert>}
-      {matrix.isLoading && (
-        <p role="status" className="text-sm text-slate-600">
-          Loading…
-        </p>
-      )}
+      {matrix.isLoading && <LoadingPanel rows={8} label="Loading the monthly matrix" />}
       {matrix.data && (
         <>
           <p className="mb-2 text-sm text-slate-600">

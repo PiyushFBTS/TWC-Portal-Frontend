@@ -3,6 +3,7 @@
 import { Check, ChevronDown } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { Skeleton } from './loading';
 
 export interface MultiSelectOption {
   id: number;
@@ -83,7 +84,7 @@ export function MultiSelect({ label, options, value, onChange, placeholder = 'Ch
           value.length === 0 && 'text-slate-500',
         )}
       >
-        <span className="truncate">{loading ? 'Loading…' : summary}</span>
+        <span className="truncate">{loading ? <Skeleton className="h-4 w-32" /> : summary}</span>
         <ChevronDown aria-hidden className="size-4 flex-none text-slate-500" />
       </button>
 
