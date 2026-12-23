@@ -2,6 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { MultiSelect } from '@/components/ui/multi-select';
 import { SearchSelect } from '@/components/ui/search-select';
 import { type Resolver, useForm } from 'react-hook-form';
 import type { z } from 'zod';
@@ -16,7 +17,8 @@ type Values = Record<string, unknown>;
 export interface FieldSpec {
   name: string;
   label: string;
-  type?: 'text' | 'email' | 'tel' | 'date' | 'time' | 'number' | 'select' | 'checkbox' | 'checklist';
+  /** 'multiselect' is a dropdown with search and Select all; 'checklist' is a plain list of checkboxes. */
+  type?: 'text' | 'email' | 'tel' | 'date' | 'time' | 'number' | 'select' | 'checkbox' | 'checklist' | 'multiselect';
   hint?: string;
   /** Fixed choices for a select. */
   choices?: { value: string | number; label: string }[];
@@ -42,7 +44,10 @@ export function MasterForm<R>({ endpoint, record, schema, fields, defaults, onSa
   const form = useForm<Values>({
     resolver: zodResolver(schema as z.ZodType<Values, Values>) as Resolver<Values>,
     defaultValues: Object.fromEntries(
-      fields.map((f) => [f.name, source[f.name] ?? (f.type === 'checkbox' ? false : f.type === 'checklist' ? [] : '')]),
+      fields.map((f) => [
+        f.name,
+        source[f.name] ?? (f.type === 'checkbox' ? false : f.type === 'checklist' || f.type === 'multiselect' ? [] : ''),
+      ]),
     ),
   });
   const fieldErrors = (error: unknown) =>
@@ -85,6 +90,16 @@ export function MasterForm<R>({ endpoint, record, schema, fields, defaults, onSa
                 </label>
                 <Notes hint={field.hint} error={error} />
               </div>
+            );
+          case 'multiselect':
+            return (
+              <MultiSelectField
+                key={field.name}
+                field={field}
+                error={error}
+                value={values[field.name] as number[]}
+                onChange={(next) => form.setValue(field.name, next, { shouldDirty: true, shouldValidate: true })}
+              />
             );
           case 'checklist':
             return (
@@ -144,6 +159,25 @@ function SelectField({ field, value, error, onChange }: { field: FieldSpec; valu
       onChange={onChange}
       error={error ?? options.error?.message}
       hint={field.hint}
+    />
+  );
+}
+
+function MultiSelectField({ field, value, error, onChange }: { field: FieldSpec; value: number[]; error?: string; onChange: (ids: number[]) => void }) {
+  const options = useOptions(field.from);
+  // Inactive items can't be chosen, but one already picked stays visible.
+  const choices = (options.data ?? [])
+    .filter((o) => o.isActive || value.includes(o.id))
+    .map((o) => ({ id: o.id, label: o.isActive ? o.label : `${o.label} (inactive)` }));
+  return (
+    <MultiSelect
+      label={field.label}
+      options={choices}
+      value={value ?? []}
+      onChange={onChange}
+      loading={options.isLoading}
+      hint={field.hint}
+      error={error ?? options.error?.message}
     />
   );
 }

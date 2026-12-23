@@ -1,5 +1,11 @@
 import type { ApiErrorBody, ErrorDetail } from './shared';
 
+/** Mount point of the app, e.g. "/twc-portal" in production, "" in development. */
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
+/** Full path for a page, for plain `window.location` moves (Next's router adds the base path itself). */
+export const appPath = (path: string) => `${BASE_PATH}${path}`;
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -15,7 +21,7 @@ let refreshing: Promise<boolean> | null = null;
 
 /** Many requests can hit an expired session at once; they share a single refresh. */
 function refreshSession(): Promise<boolean> {
-  refreshing ??= fetch('/api/v1/auth/refresh', { method: 'POST' })
+  refreshing ??= fetch(appPath('/api/v1/auth/refresh'), { method: 'POST' })
     .then((res) => res.ok)
     .finally(() => {
       refreshing = null;
@@ -32,7 +38,7 @@ interface Options {
 async function request(path: string, { method = 'GET', body }: Options): Promise<Response> {
   const isUpload = body instanceof FormData;
   const send = () =>
-    fetch(`/api/v1${path}`, {
+    fetch(appPath(`/api/v1${path}`), {
       method,
       headers: body === undefined || isUpload ? undefined : { 'content-type': 'application/json' },
       body: body === undefined ? undefined : isUpload ? body : JSON.stringify(body),

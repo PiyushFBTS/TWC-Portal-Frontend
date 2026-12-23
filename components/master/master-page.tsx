@@ -43,6 +43,8 @@ interface Props<V extends Row, R> {
   headerActions?: ReactNode;
   /** Called with the API's answer after adding a record. */
   onAdded?: (result: R) => void;
+  /** Used only when adding, instead of fields, schema and endpoint. For forms that create several records at once. */
+  add?: { fields: FieldSpec[]; schema: z.ZodType; endpoint: string };
 }
 
 export const STATUS_FILTER = {
@@ -186,10 +188,10 @@ export function MasterPage<V extends Row, R = V>(props: Props<V, R>) {
       {open?.kind === 'form' && (
         <Dialog title={`${open.row ? 'Edit' : 'Add'} ${noun}`} onClose={close}>
           <MasterForm<R>
-            endpoint={endpoint}
+            endpoint={!open.row && props.add ? props.add.endpoint : endpoint}
             record={open.row}
-            schema={schema}
-            fields={fields}
+            schema={!open.row && props.add ? props.add.schema : schema}
+            fields={!open.row && props.add ? props.add.fields : fields}
             defaults={defaults}
             onCancel={close}
             onSaved={(result) => {

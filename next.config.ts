@@ -1,6 +1,12 @@
 import type { NextConfig } from 'next';
 
+// Empty in development. Production sets BASE_PATH=/twc-portal in frontend/.env, so the app
+// can share a domain with other apps. Both values are fixed at build time.
+const basePath = process.env.BASE_PATH ?? '';
+
 const nextConfig: NextConfig = {
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   poweredByHeader: false,
   // Stops `next dev` from creating frontend/AGENTS.md.
   agentRules: false,

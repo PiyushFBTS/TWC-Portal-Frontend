@@ -7,13 +7,13 @@ import { loginSchema, type LoginInput } from '@/lib/shared';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
-import { api } from '@/lib/api';
+import { api, appPath } from '@/lib/api';
 
 export default function LoginPage() {
   const form = useForm({ resolver: zodResolver(loginSchema), defaultValues: { email: '', password: '' } });
   const login = useMutation({
     mutationFn: (body: LoginInput) => api('/auth/login', { method: 'POST', body }),
-    onSuccess: () => window.location.assign('/home'),
+    onSuccess: () => window.location.assign(appPath('/home')),
   });
   const { errors } = form.formState;
 

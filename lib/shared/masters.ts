@@ -142,6 +142,43 @@ export interface AssignmentBulkResult {
   skipped: { storeId: number; storeCode: string; storeName: string; reason: string }[];
 }
 
+/** Several consultants on several stores, from the same dates, in one go. */
+export const assignmentBatchSchema = z
+  .object({
+    storeIds: z
+      .array(id('Choose a store'))
+      .min(1, 'Choose at least one store')
+      .max(500, 'Choose at most 500 stores at a time')
+      .transform(uniqueSorted),
+    consultantIds: z
+      .array(id('Choose a consultant'))
+      .min(1, 'Choose at least one consultant')
+      .max(50, 'Choose at most 50 consultants at a time')
+      .transform(uniqueSorted),
+    fromDate: businessDateSchema,
+    toDate: optional(businessDateSchema),
+    isPrimary: z.boolean().default(false),
+  })
+  .refine((v) => notBefore(v.fromDate, v.toDate), { path: ['toDate'], message: 'Must be on or after the from date' })
+  .refine((v) => !v.isPrimary || v.consultantIds.length === 1, {
+    path: ['isPrimary'],
+    message: 'Primary can be set only when one consultant is ticked',
+  });
+export type AssignmentBatchInput = z.output<typeof assignmentBatchSchema>;
+
+/** What a batch did. Every store and consultant pair that was not added is listed with the reason. */
+export interface AssignmentBatchResult {
+  created: number;
+  skipped: {
+    storeId: number;
+    storeCode: string;
+    storeName: string;
+    consultantId: number;
+    consultantCode: string;
+    reason: string;
+  }[];
+}
+
 export const userSchema = z
   .object({
     name: text('a name', 100),

@@ -9,7 +9,7 @@ import { useSignOut } from '@/components/sign-out';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
-import { api, ApiError } from '@/lib/api';
+import { api, ApiError, appPath } from '@/lib/api';
 import { useMe } from '@/lib/use-me';
 
 const formSchema = changePasswordSchema
@@ -26,9 +26,9 @@ export default function ChangePasswordPage() {
   const change = useMutation({
     mutationFn: ({ currentPassword, newPassword }: z.infer<typeof formSchema>) =>
       api('/auth/change-password', { method: 'POST', body: { currentPassword, newPassword } }),
-    onSuccess: () => window.location.assign('/home'),
+    onSuccess: () => window.location.assign(appPath('/home')),
     onError: (error) => {
-      if (error instanceof ApiError && error.status === 401) window.location.assign('/login');
+      if (error instanceof ApiError && error.status === 401) window.location.assign(appPath('/login'));
     },
   });
   const { errors } = form.formState;
@@ -51,7 +51,7 @@ export default function ChangePasswordPage() {
       {me.data?.user.mustChangePwd ? (
         <Button variant="ghost" className="w-full" onClick={() => signOut.mutate()}>Sign out</Button>
       ) : (
-        <Button variant="ghost" className="w-full" onClick={() => window.location.assign('/home')}>Cancel</Button>
+        <Button variant="ghost" className="w-full" onClick={() => window.location.assign(appPath('/home'))}>Cancel</Button>
       )}
     </form>
   );

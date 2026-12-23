@@ -44,6 +44,8 @@ const date = z
   });
 const docNo = z.string().trim().min(1, 'Enter the document number').max(50, 'Use at most 50 characters');
 const storeNo = z.string().trim().min(1, 'Enter the store number').max(20, 'Use at most 20 characters');
+/** Who posted the document, as the store system names them. Optional. */
+const user = z.string().trim().max(100, 'Use at most 100 characters').optional();
 
 /** Amounts may come as 10000 or "10,000". */
 const amount = z.preprocess(
@@ -55,8 +57,8 @@ const amount = z.preprocess(
     .refine((n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6, 'Use at most 2 decimal places'),
 );
 
-export const salesPostingSchema = z.strictObject({ date, docNo, StoreNo: storeNo, Amount: amount });
-export const physicalPostingSchema = z.strictObject({ date, docNo, StoreNo: storeNo });
+export const salesPostingSchema = z.strictObject({ date, docNo, StoreNo: storeNo, Amount: amount, user });
+export const physicalPostingSchema = z.strictObject({ date, docNo, StoreNo: storeNo, user });
 
 export interface PostingResult {
   index: number;
