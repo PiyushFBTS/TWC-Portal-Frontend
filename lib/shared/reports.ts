@@ -113,3 +113,64 @@ export interface NotReportedRow {
   /** Consultants assigned to the store that day. Empty when none is assigned. */
   consultants: string;
 }
+
+/** Postings report: who posted Sales Post and Physical documents, and how much. */
+const postingFilters = {
+  ...dates,
+  storeId: filters.storeId,
+  activity: z.enum(['all', 'SALES_POST', 'PHYSICAL'], 'Choose an activity').default('all'),
+};
+
+export const postingsSummaryQuerySchema = z.object(postingFilters).superRefine(inOrder);
+export type PostingsSummaryQuery = z.output<typeof postingsSummaryQuerySchema>;
+
+export const postingsDetailQuerySchema = z
+  .object({
+    ...postingFilters,
+    /** Omitted = every user. Empty = postings with no user sent. Otherwise that user's name. */
+    user: z.string().trim().max(100, 'Use at most 100 characters').optional(),
+    ...pageQuerySchema.shape,
+  })
+  .superRefine(inOrder);
+export type PostingsDetailQuery = z.output<typeof postingsDetailQuerySchema>;
+
+export const postingsExportSchema = z.object(postingFilters).superRefine(inOrder);
+export type PostingsExportQuery = z.output<typeof postingsExportSchema>;
+
+/** One user's postings. `user` is null for postings where no user was sent. Amounts are text to keep the cents exact. */
+export interface PostingUserRow {
+  user: string | null;
+  stores: number;
+  salesDocs: number;
+  salesStores: number;
+  salesAmount: string;
+  physicalDocs: number;
+  physicalStores: number;
+  lastPostedAt: string;
+}
+
+export interface PostingTotals {
+  stores: number;
+  salesDocs: number;
+  salesStores: number;
+  salesAmount: string;
+  physicalDocs: number;
+  physicalStores: number;
+}
+
+export interface PostingsSummaryView {
+  rows: PostingUserRow[];
+  totals: PostingTotals;
+}
+
+export interface PostingDetailRow {
+  id: string;
+  businessDate: string;
+  storeCode: string;
+  storeName: string;
+  activityName: string;
+  docNo: string;
+  amount: string | null;
+  user: string | null;
+  postedAt: string;
+}

@@ -1,7 +1,8 @@
 'use client';
 
 import { ChevronDown } from 'lucide-react';
-import { type CSSProperties, type KeyboardEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type KeyboardEvent, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { type ComboOption, filterOptions } from '@/lib/combobox';
 import { cn } from '@/lib/utils';
 
@@ -55,7 +56,8 @@ export function SearchSelect({
     // Open upwards when there is not enough room below.
     setBox(spaceBelow < 240 && r.top > spaceBelow ? { left, width, bottom: window.innerHeight - r.top + 4 } : { left, width, top: r.bottom + 4 });
   }, []);
-  useEffect(() => {
+  // Measure before paint, so the list never shows at a stale position.
+  useLayoutEffect(() => {
     if (!open) return;
     place();
     window.addEventListener('resize', place);
@@ -144,7 +146,7 @@ export function SearchSelect({
         />
         <ChevronDown aria-hidden className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
       </div>
-      {open && box && (
+      {open && box && typeof document !== 'undefined' && createPortal(
         <ul
           id={listId}
           role="listbox"
@@ -176,7 +178,8 @@ export function SearchSelect({
               {o.label}
             </li>
           ))}
-        </ul>
+        </ul>,
+        document.body,
       )}
       <div id={notesId}>
         {hint && <p className="mt-1 text-sm text-slate-600">{hint}</p>}

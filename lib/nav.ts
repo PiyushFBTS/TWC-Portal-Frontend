@@ -1,6 +1,6 @@
 import {
   AlarmClock, CalendarCheck, CalendarDays, ClipboardList, Gauge, History, House, Link2, ListChecks, type LucideIcon,
-  MapPinned, MessageSquareWarning, Settings, Store, Table2, UserCog, Users,
+  MapPinned, MessageSquareWarning, ReceiptText, Settings, Store, Table2, UserCog, Users,
 } from 'lucide-react';
 import { can, type Permission, type Role } from './shared';
 
@@ -66,6 +66,13 @@ export const NAV: { title: string; items: NavItem[] }[] = [
         icon: ClipboardList,
         permission: 'reports:view',
         description: 'Pending items with how many days each has been open.',
+      },
+      {
+        href: '/reports/postings',
+        label: 'Postings by User',
+        icon: ReceiptText,
+        permission: 'reports:view',
+        description: 'Who posted Sales Post and Physical documents, how many stores each covered, and the sales amount.',
       },
       {
         href: '/reports/not-reported',
