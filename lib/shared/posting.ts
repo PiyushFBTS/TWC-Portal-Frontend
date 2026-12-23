@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { businessDateSchema } from './dates';
+import { pageQuerySchema } from './paging';
 
 /**
  * Accepts DD/MM/YY (the store system's format), DD/MM/YYYY or YYYY-MM-DD.
@@ -75,4 +77,44 @@ export interface PostingResult {
 
 export interface PostingResponse {
   results: PostingResult[];
+}
+
+export const POSTING_OUTCOMES = ['saved', 'updated', 'rejected'] as const;
+export type PostingOutcome = (typeof POSTING_OUTCOMES)[number];
+
+/** Filters for the posting log. Dates are the days the request was received. */
+export const postingLogQuerySchema = pageQuerySchema.extend({
+  from: businessDateSchema.optional(),
+  to: businessDateSchema.optional(),
+  outcome: z.enum(POSTING_OUTCOMES).optional(),
+  /** Matches part of a document number or a store number. */
+  search: z.string().trim().max(50).optional(),
+});
+export type PostingLogQuery = z.output<typeof postingLogQuerySchema>;
+
+/** One document from a posting request, as shown in the posting log. */
+export interface PostingLogView {
+  id: string;
+  receivedAt: string;
+  kind: 'SALES_POST' | 'PHYSICAL';
+  outcome: PostingOutcome;
+  docNo: string | null;
+  storeCode: string | null;
+  /** YYYY-MM-DD */
+  businessDate: string | null;
+  /** Decimal text, for example 10000.00. Null for physical postings. */
+  amount: string | null;
+  postedBy: string | null;
+  reason: string | null;
+  ip: string | null;
+  userAgent: string | null;
+}
+
+export interface PostingLogPage {
+  data: PostingLogView[];
+  page: number;
+  pageSize: number;
+  total: number;
+  /** Counts for the same dates and search, ignoring the outcome filter. */
+  counts: Record<PostingOutcome, number>;
 }

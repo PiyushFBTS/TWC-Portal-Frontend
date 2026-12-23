@@ -1,5 +1,5 @@
 import {
-  AlarmClock, CalendarCheck, CalendarDays, ClipboardList, Gauge, History, House, Link2, ListChecks, type LucideIcon,
+  AlarmClock, CalendarCheck, CalendarDays, ClipboardList, FileClock, Gauge, History, House, Link2, ListChecks, type LucideIcon,
   MapPinned, MessageSquareWarning, ReceiptText, Settings, Store, Table2, UserCog, Users,
 } from 'lucide-react';
 import { can, type Permission, type Role } from './shared';
@@ -100,6 +100,13 @@ export const NAV: { title: string; items: NavItem[] }[] = [
       { href: '/admin/users', label: 'Users', icon: UserCog, permission: 'users:manage' },
       { href: '/admin/settings', label: 'Settings', icon: Settings, permission: 'settings:manage' },
       { href: '/admin/audit-log', label: 'Audit Log', icon: History, permission: 'audit:view' },
+      {
+        href: '/admin/posting-log',
+        label: 'Posting Log',
+        icon: FileClock,
+        permission: 'audit:view',
+        description: 'Every document the store systems sent: saved, updated or rejected, with the store, date and reason.',
+      },
     ],
   },
 ];
