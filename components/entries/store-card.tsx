@@ -73,7 +73,7 @@ function detailOf({ entry }: Cell, unsaved: boolean, draftStatus?: keyof typeof 
 
 const seg =
   'inline-flex h-9 items-center justify-center gap-1 border-l border-slate-300 px-2.5 text-xs font-medium first:border-l-0 focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:text-slate-400';
-const segIdle = 'bg-white text-slate-700 enabled:hover:bg-slate-100';
+const segIdle = 'bg-surface text-slate-700 enabled:hover:bg-slate-100';
 /** Chosen colours, written out in full for Tailwind. */
 const CHOSEN = {
   DONE: 'bg-emerald-700 text-white',
@@ -90,7 +90,7 @@ export function StoreRow({
   const doneCount = cells.filter((c) => statusOf(c, drafts) === 'DONE').length;
   const pendingCount = cells.filter((c) => statusOf(c, drafts) === 'PENDING').length;
   const td = 'border-b border-slate-200 px-3 py-2 align-middle';
-  const sticky = 'sticky z-10 bg-white group-hover:bg-slate-50';
+  const sticky = 'sticky z-10 bg-surface group-hover:bg-slate-50';
   const span = activities.length * 2 + 1 + (reporter ? 1 : 0);
   const ownCells = activities.map((a) => ({ activity: a, cell: cells.find((c) => c.activityId === a.id) }));
   const rowErrors = cells.map((c) => errors[keyOf(c)]).filter(Boolean);
@@ -105,7 +105,7 @@ export function StoreRow({
             Done {doneCount} · Pending {pendingCount}
           </p>
           {!readOnly && open.length > 1 && !nobody && (
-            <button type="button" onClick={onMarkAll} className="mt-1 inline-flex min-h-7 items-center gap-1 text-xs font-medium text-brand underline-offset-2 hover:underline">
+            <button type="button" onClick={onMarkAll} className="mt-1 inline-flex min-h-7 items-center gap-1 text-xs font-medium text-brand-ink underline-offset-2 hover:underline">
               <Check size={14} aria-hidden /> Mark all done
             </button>
           )}
@@ -205,7 +205,7 @@ export function StoreRow({
         )}
 
         <td className={cn(td, 'border-l')}>
-          <Button variant="ghost" className="h-9 px-2 text-sm text-brand" onClick={onTimeline}>
+          <Button variant="ghost" className="h-9 px-2 text-sm text-brand-ink" onClick={onTimeline}>
             <Clock size={16} aria-hidden /> Timeline
           </Button>
         </td>

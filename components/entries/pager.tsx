@@ -23,7 +23,7 @@ export function Pager({ page, pageSize, total, onPage, onPageSize }: Props) {
   return (
     <nav
       aria-label="Store pages"
-      className="mt-3 mb-28 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm sm:flex-row sm:items-center sm:justify-between"
+      className="mt-3 mb-28 flex flex-col gap-3 rounded-xl border border-slate-200 bg-surface px-4 py-3 text-sm shadow-sm sm:flex-row sm:items-center sm:justify-between"
     >
       <p aria-live="polite" className="text-slate-700">
         Showing <b>{first}</b>–<b>{last}</b> of <b>{total}</b> stores
@@ -34,7 +34,7 @@ export function Pager({ page, pageSize, total, onPage, onPageSize }: Props) {
           <select
             value={pageSize}
             onChange={(e) => onPageSize(Number(e.target.value))}
-            className="h-10 rounded-md border border-slate-300 bg-white px-2 text-sm"
+            className="h-10 rounded-md border border-slate-300 bg-surface px-2 text-sm"
           >
             {PAGE_SIZES.map((size) => (
               <option key={size} value={size}>

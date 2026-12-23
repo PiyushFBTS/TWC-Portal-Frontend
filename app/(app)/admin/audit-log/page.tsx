@@ -15,7 +15,7 @@ const ENTITIES: Record<string, string> = {
   Store: 'Store', Region: 'Region', Consultant: 'Consultant', Activity: 'Activity', PendingReason: 'Pending reason',
   Assignment: 'Assignment', User: 'User', Entry: 'Entry', Setting: 'Setting', Period: 'Month',
 };
-const control = 'mt-1 block h-11 rounded-md border border-slate-300 bg-white px-3 text-sm font-normal';
+const control = 'mt-1 block h-11 rounded-md border border-slate-300 bg-surface px-3 text-sm font-normal';
 
 export default function AuditLogPage() {
   const [filters, setFilters] = useState({ entity: '', from: '', to: '' });

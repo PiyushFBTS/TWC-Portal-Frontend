@@ -1,21 +1,25 @@
 'use client';
 
-import { ChevronDown, ChevronLeft, ChevronRight, KeyRound, LogOut, Menu, Search, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, KeyRound, Lock, LogOut, Menu, Search, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { ROLE_LABELS, type Me } from '@/lib/shared';
+import { ROLE_LABELS, type Me, type Role } from '@/lib/shared';
 import { ApiError } from '@/lib/api';
-import { findNavItem, isAllowed, navFor } from '@/lib/nav';
+import { findNavItem, findNavSection, isAllowed, navFor } from '@/lib/nav';
+import { usePageMeta, SITE_NAME } from '@/lib/use-page-meta';
 import { useMe } from '@/lib/use-me';
 import { cn } from '@/lib/utils';
+import { BackToTop } from './back-to-top';
 import { GlobalSearch } from './global-search';
+import { ThemeToggle } from './theme-toggle';
 import { useSignOut } from './sign-out';
 import { Alert } from './ui/alert';
 import { Button } from './ui/button';
 
-const APP_NAME = 'Store Activity Tracker';
+const APP_NAME = SITE_NAME;
 const VERSION = 'v1.0';
+const COMPANY = 'Third Wave Coffee';
 
 const initialsOf = (name: string) =>
   name
@@ -35,10 +39,19 @@ export function AppShell({ children }: { children: ReactNode }) {
   const signedOut = me.error instanceof ApiError && me.error.status === 401;
   const mustChangePwd = me.data?.user.mustChangePwd ?? false;
 
+  const item = findNavItem(pathname);
+  const section = findNavSection(pathname);
+  usePageMeta(item?.label, item?.description ?? 'Daily store activity reporting.');
+
   useEffect(() => {
     if (signedOut) router.replace('/login');
     else if (mustChangePwd) router.replace('/change-password');
   }, [signedOut, mustChangePwd, router]);
+
+  // Each new screen starts at the top.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [pathname]);
 
   // Escape closes the mobile menu.
   useEffect(() => {
@@ -57,10 +70,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     );
   }
   if (!me.data || signedOut || mustChangePwd) {
-    return <p role="status" className="p-8 text-sm text-slate-600">Loading…</p>;
+    return <AppSkeleton />;
   }
 
-  const item = findNavItem(pathname);
   const allowed = !item || isAllowed(item, me.data.user.role);
 
   return (
@@ -83,17 +95,91 @@ export function AppShell({ children }: { children: ReactNode }) {
           onSearch={() => setSearchOpen(!searchOpen)}
           onSearchDone={() => setSearchOpen(false)}
         />
-        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
-          {allowed ? children : (
-            <>
-              <h1 className="text-2xl font-semibold">No access</h1>
-              <p className="mt-2 text-slate-600">Your role ({ROLE_LABELS[me.data.user.role]}) can’t open this page.</p>
-            </>
-          )}
+        <main id="main" tabIndex={-1} className="min-w-0 flex-1 p-4 outline-none sm:p-6 lg:p-8">
+          {item && section && <Breadcrumbs section={section.title} label={item.label} />}
+          <div key={pathname} className="animate-page-in">
+            {allowed ? children : <AccessDenied role={me.data.user.role} />}
+          </div>
         </main>
         <Footer me={me.data} />
       </div>
+      <BackToTop />
     </div>
+  );
+}
+
+/** Shown while the signed-in user is loaded. Same layout as the real screen, so nothing jumps. */
+function AppSkeleton() {
+  return (
+    <div role="status" aria-live="polite" className="min-h-dvh bg-slate-50 lg:flex">
+      <span className="sr-only">Loading…</span>
+      <aside className="hidden w-64 flex-none border-r border-slate-200 bg-surface p-4 lg:block" aria-hidden>
+        <div className="flex items-center gap-3">
+          <div className="h-9 w-9 animate-pulse rounded-md bg-slate-200" />
+          <div className="h-4 w-32 animate-pulse rounded bg-slate-200" />
+        </div>
+        <div className="mt-8 space-y-3">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div key={i} className="h-7 animate-pulse rounded bg-slate-100" />
+          ))}
+        </div>
+      </aside>
+      <div className="flex min-w-0 flex-1 flex-col" aria-hidden>
+        <div className="h-16 border-b border-slate-200 bg-surface" />
+        <div className="space-y-6 p-4 sm:p-6 lg:p-8">
+          <div className="h-7 w-56 animate-pulse rounded bg-slate-200" />
+          <div className="h-4 w-96 max-w-full animate-pulse rounded bg-slate-200" />
+          <div className="grid gap-4 md:grid-cols-3">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="h-28 animate-pulse rounded-lg border border-slate-200 bg-surface" />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AccessDenied({ role }: { role: Role }) {
+  return (
+    <div className="mx-auto mt-10 max-w-md rounded-xl border border-slate-200 bg-surface p-8 text-center shadow-sm">
+      <span aria-hidden className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-amber-900">
+        <Lock size={22} />
+      </span>
+      <h1 className="mt-4 text-xl font-semibold text-slate-900">You don’t have access to this page</h1>
+      <p className="mt-2 text-sm text-slate-600">Your role ({ROLE_LABELS[role]}) can’t open this screen. Ask an administrator if you need it.</p>
+      <Link
+        href="/home"
+        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-white hover:bg-brand-dark"
+      >
+        Go to home
+      </Link>
+    </div>
+  );
+}
+
+function Breadcrumbs({ section, label }: { section: string; label: string }) {
+  return (
+    <nav aria-label="Breadcrumb" className="mb-4 text-sm text-slate-500">
+      <ol className="flex flex-wrap items-center gap-1.5">
+        <li>
+          <Link href="/home" className="hover:text-brand-ink hover:underline">
+            Home
+          </Link>
+        </li>
+        {section !== 'Daily work' && (
+          <li aria-hidden className="flex items-center gap-1.5">
+            <ChevronRight size={14} /> {section}
+          </li>
+        )}
+        <li aria-hidden className="flex items-center gap-1.5">
+          <ChevronRight size={14} />
+        </li>
+        <li aria-current="page" className="font-medium text-slate-700">
+          {label}
+        </li>
+      </ol>
+    </nav>
   );
 }
 
@@ -113,7 +199,7 @@ function Header({
   onSearchDone: () => void;
 }) {
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
+    <header className="sticky top-0 z-20 border-b border-slate-200 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
       {/* On phones the search drops to its own row when opened; from md up it sits in the bar. */}
       <div className="flex min-h-16 flex-wrap items-center gap-3 px-3 py-2 sm:px-6 md:h-16 md:flex-nowrap md:py-0">
         <Button
@@ -126,7 +212,10 @@ function Header({
         >
           {menuOpen ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
         </Button>
-        <span className="truncate font-semibold text-brand lg:hidden">{APP_NAME}</span>
+        <Link href="/home" aria-label={`${APP_NAME}, go to home`} className="flex min-w-0 items-center gap-2 rounded-md lg:hidden">
+          <LogoMark />
+          <span className="truncate font-semibold text-brand-ink">{APP_NAME}</span>
+        </Link>
 
         <GlobalSearch role={me.user.role} expanded={searchOpen} onDone={onSearchDone} />
 
@@ -140,10 +229,23 @@ function Header({
           >
             {searchOpen ? <X size={20} aria-hidden /> : <Search size={20} aria-hidden />}
           </Button>
+          <ThemeToggle />
           <UserMenu me={me} />
         </div>
       </div>
     </header>
+  );
+}
+
+/** The app's mark: "SAT" on the brand colour. Also used as the favicon (app/icon.svg). */
+function LogoMark({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn('flex h-9 w-9 flex-none items-center justify-center rounded-md bg-brand text-xs font-bold tracking-wide text-white shadow-sm', className)}
+    >
+      SAT
+    </span>
   );
 }
 
@@ -194,7 +296,7 @@ function UserMenu({ me }: { me: Me }) {
           id="user-menu"
           role="menu"
           aria-label="Account"
-          className="absolute right-0 z-30 mt-2 w-64 rounded-lg border border-slate-200 bg-white p-1 shadow-lg"
+          className="absolute right-0 z-30 mt-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-lg border border-slate-200 bg-surface p-1 shadow-lg"
         >
           <div className="px-3 py-2">
             <p className="truncate text-sm font-medium">{me.user.name}</p>
@@ -249,7 +351,7 @@ function Sidebar({
       id="sidebar"
       aria-label="Sidebar"
       className={cn(
-        'fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200 bg-white transition-[transform,width] duration-200',
+        'fixed inset-y-0 left-0 z-40 flex w-64 max-w-[85vw] flex-col border-r border-slate-200 bg-surface transition-[transform,width] duration-200',
         open ? 'translate-x-0' : '-translate-x-full',
         'lg:sticky lg:top-0 lg:z-10 lg:h-dvh lg:translate-x-0',
         collapsed ? 'lg:w-16' : 'lg:w-64',
@@ -261,18 +363,20 @@ function Sidebar({
           collapsed && 'lg:h-auto lg:justify-center lg:px-0 lg:py-3',
         )}
       >
-        <span className={cn('flex h-9 w-9 flex-none items-center justify-center rounded-md bg-brand text-xs font-bold text-white', collapsed && 'lg:hidden')}>SAT</span>
-        <div className={cn('min-w-0 flex-1', collapsed && 'lg:hidden')}>
-          <p className="truncate font-semibold text-brand">{APP_NAME}</p>
-          <p className="truncate text-xs text-slate-500">Daily activity reporting</p>
-        </div>
+        <Link href="/home" aria-label={`${APP_NAME}, go to home`} onClick={onNavigate} className="flex min-w-0 flex-1 items-center gap-3 rounded-md">
+          <LogoMark className={cn(collapsed && 'lg:hidden')} />
+          <div className={cn('min-w-0 flex-1', collapsed && 'lg:hidden')}>
+            <p className="truncate font-semibold text-brand-ink">{APP_NAME}</p>
+            <p className="truncate text-xs text-slate-500">Daily activity reporting</p>
+          </div>
+        </Link>
         <button
           type="button"
           aria-controls="sidebar"
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-expanded={!collapsed}
           onClick={onCollapse}
-          className="hidden h-9 w-9 flex-none items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 lg:flex"
+          className="hidden h-9 w-9 flex-none items-center justify-center rounded-md border border-slate-200 bg-surface text-slate-600 hover:bg-slate-100 lg:flex"
         >
           {collapsed ? <ChevronRight size={20} aria-hidden /> : <ChevronLeft size={20} aria-hidden />}
         </button>
@@ -298,7 +402,7 @@ function Sidebar({
                       className={cn(
                         'flex min-h-11 items-center gap-3 rounded-md px-2 text-sm text-slate-700 hover:bg-slate-100 lg:min-h-9',
                         collapsed && 'lg:justify-center lg:px-0',
-                        active && 'bg-brand-soft font-medium text-brand hover:bg-brand-soft',
+                        active && 'bg-brand-soft font-medium text-brand-ink hover:bg-brand-soft',
                       )}
                     >
                       <Icon size={18} aria-hidden className="flex-none" />
@@ -317,10 +421,10 @@ function Sidebar({
 
 function Footer({ me }: { me: Me }) {
   return (
-    <footer className="border-t border-slate-200 bg-white px-4 py-3 text-xs text-slate-600 sm:px-6 lg:px-8">
+    <footer className="border-t border-slate-200 bg-surface px-4 py-4 text-xs text-slate-600 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <span>
-          {APP_NAME} · {VERSION} · © {new Date().getFullYear()}
+          © {new Date().getFullYear()} {COMPANY}. {APP_NAME} {VERSION}.
         </span>
         <span>
           Signed in as {me.user.name} ({ROLE_LABELS[me.user.role]})

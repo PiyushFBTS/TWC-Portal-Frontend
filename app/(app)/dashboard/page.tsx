@@ -26,7 +26,7 @@ const heatClass = (pct: number | null) => {
 
 function Tile({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
+    <div className="rounded-lg border border-slate-200 bg-surface p-4">
       <p className="text-sm text-slate-600">{label}</p>
       <p className="mt-1 text-2xl font-semibold">{value}</p>
       {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
@@ -36,7 +36,7 @@ function Tile({ label, value, hint }: { label: string; value: string; hint?: str
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-lg border border-slate-200 bg-white p-4">
+    <section className="rounded-lg border border-slate-200 bg-surface p-4">
       <h2 className="mb-3 text-base font-semibold">{title}</h2>
       {children}
     </section>

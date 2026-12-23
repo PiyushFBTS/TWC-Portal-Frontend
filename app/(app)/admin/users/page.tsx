@@ -48,7 +48,7 @@ export default function UsersPage() {
           user.id !== me.id && (
             <Button
               variant="ghost"
-              className="min-h-9 px-2 text-brand"
+              className="min-h-9 px-2 text-brand-ink"
               onClick={() => {
                 reset.reset();
                 setResetting(user);

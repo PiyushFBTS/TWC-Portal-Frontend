@@ -37,7 +37,7 @@ export function RemarksEditor({ activity, value, disabled, onSave }: Props) {
             setText(value ?? '');
             setEditing(true);
           }}
-          className="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white text-brand enabled:hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-400"
+          className="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-surface text-brand-ink enabled:hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-400"
         >
           {value ? <Pencil size={16} aria-hidden /> : <Plus size={16} aria-hidden />}
         </button>

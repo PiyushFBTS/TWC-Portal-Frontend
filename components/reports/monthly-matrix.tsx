@@ -22,7 +22,7 @@ const TONE = {
   resolved: 'bg-amber-200 text-amber-950',
   pending: 'bg-red-600 text-white',
   na: 'bg-slate-400 text-white',
-  missing: 'border-2 border-red-600 bg-white',
+  missing: 'border-2 border-red-600 bg-surface',
 } as const;
 
 function Chip({ cell }: { cell: MatrixView['stores'][number]['cells'][string] | undefined }) {
@@ -43,7 +43,7 @@ function Chip({ cell }: { cell: MatrixView['stores'][number]['cells'][string] | 
 export function MonthlyMatrix({ view }: { view: MatrixView }) {
   const [top, setTop] = useState(0);
   if (view.stores.length === 0) {
-    return <p className="rounded-lg border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">No stores match these filters.</p>;
+    return <p className="rounded-lg border border-slate-200 bg-surface p-6 text-center text-sm text-slate-600">No stores match these filters.</p>;
   }
 
   const acts = view.activities;
@@ -53,7 +53,7 @@ export function MonthlyMatrix({ view }: { view: MatrixView }) {
   const last = Math.min(view.stores.length, Math.ceil((top + VIEWPORT) / ROW) + OVERSCAN);
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white">
+    <div className="rounded-lg border border-slate-200 bg-surface">
       <div className="overflow-auto" style={{ maxHeight: VIEWPORT }} onScroll={(e) => setTop(e.currentTarget.scrollTop)}>
         <table className="border-separate border-spacing-0 text-xs">
           <caption className="sr-only">Monthly matrix of activities by store and day</caption>
@@ -103,8 +103,8 @@ export function MonthlyMatrix({ view }: { view: MatrixView }) {
             )}
             {view.stores.slice(first, last).map((store) => (
               <tr key={store.id} style={{ height: ROW }} className="hover:bg-slate-50">
-                <td style={codeCell} className="sticky z-10 truncate bg-white px-2 font-medium">{store.code}</td>
-                <td style={nameCell} className="sticky z-10 truncate bg-white px-2" title={store.name}>
+                <td style={codeCell} className="sticky z-10 truncate bg-surface px-2 font-medium">{store.code}</td>
+                <td style={nameCell} className="sticky z-10 truncate bg-surface px-2" title={store.name}>
                   {store.name}
                 </td>
                 {dayNumbers.flatMap((d) =>

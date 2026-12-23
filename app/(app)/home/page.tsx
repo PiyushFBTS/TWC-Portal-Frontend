@@ -51,7 +51,7 @@ export default function HomePage() {
         </div>
 
         <aside className="space-y-6" aria-label="Reading the reports">
-          <section className="rounded-xl border border-slate-200 bg-white p-5">
+          <section className="rounded-xl border border-slate-200 bg-surface p-5">
             <h2 className="text-base font-semibold text-slate-900">Terms used in reports</h2>
             <dl className="mt-3 space-y-3 text-sm">
               {TERMS.map(({ term, meaning }) => (
@@ -63,7 +63,7 @@ export default function HomePage() {
             </dl>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5">
+          <section className="rounded-xl border border-slate-200 bg-surface p-5">
             <h2 className="text-base font-semibold text-slate-900">Stores you can see</h2>
             <ScopeSummary scope={me.scope} />
           </section>
@@ -75,8 +75,8 @@ export default function HomePage() {
 
 function StartHere() {
   return (
-    <section aria-labelledby="start-heading" className="rounded-xl border border-brand/25 bg-white p-5 shadow-sm sm:p-6">
-      <p className="text-xs font-semibold uppercase tracking-wide text-brand">Start here</p>
+    <section aria-labelledby="start-heading" className="rounded-xl border border-brand/25 bg-surface p-5 shadow-sm sm:p-6">
+      <p className="text-xs font-semibold uppercase tracking-wide text-brand-ink">Start here</p>
       <h2 id="start-heading" className="mt-1 text-lg font-semibold text-slate-900">
         Report today’s store activities
       </h2>
@@ -92,7 +92,7 @@ function StartHere() {
         </Link>
         <Link
           href="/my-pending"
-          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-300 bg-white px-5 text-sm font-medium text-slate-800 hover:bg-slate-100"
+          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-300 bg-surface px-5 text-sm font-medium text-slate-800 hover:bg-slate-100"
         >
           <AlarmClock size={18} aria-hidden /> Resolve pending items
         </Link>
@@ -103,7 +103,7 @@ function StartHere() {
 
 function ViewOnlyNote() {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+    <section className="rounded-xl border border-slate-200 bg-surface p-5 sm:p-6">
       <h2 className="text-base font-semibold text-slate-900">Your access is for viewing reports</h2>
       <p className="mt-1 text-sm text-slate-600">You can see the reports below. Reporting activities is done by assigned consultants.</p>
     </section>
@@ -116,17 +116,17 @@ function ReportCard({ item }: { item: NavItem }) {
     <Link
       href={item.href}
       className={cn(
-        'group flex h-full min-h-11 gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-colors',
+        'group flex h-full min-h-11 gap-3 rounded-xl border border-slate-200 bg-surface p-4 transition-colors',
         'hover:border-brand/40 hover:bg-brand-soft/40',
       )}
     >
-      <span aria-hidden className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-brand-soft text-brand">
+      <span aria-hidden className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-brand-soft text-brand-ink">
         <Icon size={20} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center justify-between gap-2 font-medium text-slate-900">
           {item.label}
-          <ArrowRight size={16} aria-hidden className="flex-none text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
+          <ArrowRight size={16} aria-hidden className="flex-none text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-ink" />
         </span>
         {item.description && <span className="mt-0.5 block text-sm text-slate-600">{item.description}</span>}
       </span>

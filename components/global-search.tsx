@@ -140,7 +140,7 @@ export function GlobalSearch({ role, expanded, onDone }: { role: Role; expanded:
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
-          className="h-10 w-full rounded-md border border-slate-300 bg-white pl-9 pr-9 text-sm placeholder:text-slate-500 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 [&::-webkit-search-cancel-button]:hidden"
+          className="h-10 w-full rounded-md border border-slate-300 bg-surface pl-9 pr-9 text-sm placeholder:text-slate-500 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 [&::-webkit-search-cancel-button]:hidden"
         />
         {text && (
           <button
@@ -159,7 +159,7 @@ export function GlobalSearch({ role, expanded, onDone }: { role: Role; expanded:
       </div>
 
       {showPanel && (
-        <div className="absolute left-0 right-0 top-full z-40 mt-2 max-h-[70vh] overflow-y-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
+        <div className="absolute left-0 right-0 top-full z-40 mt-2 max-h-[70vh] overflow-y-auto rounded-lg border border-slate-200 bg-surface p-1 shadow-lg">
           {term.length < MIN_QUERY ? (
             <p className="px-3 py-3 text-sm text-slate-600">Type at least {MIN_QUERY} characters.</p>
           ) : (
@@ -182,7 +182,7 @@ export function GlobalSearch({ role, expanded, onDone }: { role: Role; expanded:
                           onClick={() => go(item.href)}
                           className={cn(
                             'flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md px-3 text-sm text-slate-800',
-                            isActive && 'bg-brand-soft text-brand',
+                            isActive && 'bg-brand-soft text-brand-ink',
                           )}
                         >
                           <span className="truncate font-medium">{item.title}</span>

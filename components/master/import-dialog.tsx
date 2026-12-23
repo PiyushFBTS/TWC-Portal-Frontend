@@ -73,7 +73,7 @@ export function ImportDialog({ title, endpoint, keyLabel, onClose }: { title: st
           </div>
         )}
         {result && result.errors.length === 0 && (
-          <p role="status" className="rounded-md bg-brand-soft px-3 py-2 text-brand-dark">
+          <p role="status" className="rounded-md bg-brand-soft px-3 py-2 text-brand-ink">
             {result.saved ? 'Import finished' : 'The file is fine'}: {result.created} new, {result.updated} updated, {result.unchanged} unchanged.
           </p>
         )}

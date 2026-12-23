@@ -100,13 +100,13 @@ export function MasterPage<V extends Row, R = V>(props: Props<V, R>) {
     cell: (row) =>
       canEdit(row) && (
         <div className="-my-1.5 flex flex-wrap gap-x-1">
-          <Button variant="ghost" className="min-h-9 px-2 text-brand" onClick={() => setOpen({ kind: 'form', row })}>
+          <Button variant="ghost" className="min-h-9 px-2 text-brand-ink" onClick={() => setOpen({ kind: 'form', row })}>
             Edit
           </Button>
           {row.isActive !== undefined && canDeactivate(row) && (
             <Button
               variant="ghost"
-              className="min-h-9 px-2 text-brand"
+              className="min-h-9 px-2 text-brand-ink"
               onClick={() => {
                 status.reset();
                 if (row.isActive) setOpen({ kind: 'deactivate', row });
@@ -153,7 +153,7 @@ export function MasterPage<V extends Row, R = V>(props: Props<V, R>) {
             setSearch(e.target.value);
             setPage(1);
           }}
-          className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 sm:w-72"
+          className="h-11 w-full rounded-md border border-slate-300 bg-surface px-3 sm:w-72"
         />
         <div className="w-full sm:w-56">
           <SearchSelect

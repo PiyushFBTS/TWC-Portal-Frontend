@@ -1,4 +1,6 @@
 import type { NextConfig } from 'next';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // Empty in development. Production sets BASE_PATH=/twc-portal in frontend/.env, so the app
 // can share a domain with other apps. Both values are fixed at build time.
@@ -8,6 +10,8 @@ const nextConfig: NextConfig = {
   basePath,
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
   poweredByHeader: false,
+  // Build from this folder only, so a lockfile higher up the disk is ignored.
+  turbopack: { root: dirname(fileURLToPath(import.meta.url)) },
   // Stops `next dev` from creating frontend/AGENTS.md.
   agentRules: false,
   experimental: { agentUpgrade: false },

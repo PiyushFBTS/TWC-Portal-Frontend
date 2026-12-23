@@ -124,7 +124,7 @@ export function BulkAssignDialog({ today, onClose }: { today: string; onClose: (
                 Stores <span className="font-normal text-slate-600">· {picked.length} selected</span>
               </legend>
               <div className="flex gap-3 text-sm">
-                <button type="button" onClick={selectShown} disabled={shown.length === 0} className="font-medium text-brand hover:underline disabled:text-slate-400">
+                <button type="button" onClick={selectShown} disabled={shown.length === 0} className="font-medium text-brand-ink hover:underline disabled:text-slate-400">
                   Select all shown
                 </button>
                 <button type="button" onClick={() => setPicked([])} disabled={picked.length === 0} className="font-medium text-slate-700 hover:underline disabled:text-slate-400">
@@ -138,7 +138,7 @@ export function BulkAssignDialog({ today, onClose }: { today: string; onClose: (
               placeholder="Search by store or region"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="mb-2 h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-base"
+              className="mb-2 h-11 w-full rounded-md border border-slate-300 bg-surface px-3 text-base"
             />
             <div className="max-h-72 overflow-auto rounded-md border border-slate-300">
               {stores.isLoading && <p className="p-3 text-sm text-slate-600">Loading stores…</p>}

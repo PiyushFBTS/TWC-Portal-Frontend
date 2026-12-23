@@ -117,7 +117,7 @@ export function DayGrid({ day }: { day: MyDay }) {
 
   if (day.stores.length === 0) {
     return (
-      <p className="rounded-lg border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">
+      <p className="rounded-lg border border-slate-200 bg-surface p-6 text-center text-sm text-slate-600">
         Nothing is due on {formatDate(day.date)}
         {day.reportsAs ? ', or no store is assigned to you on this date.' : ' in the stores you can see.'}
       </p>
@@ -152,7 +152,7 @@ export function DayGrid({ day }: { day: MyDay }) {
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 sm:w-64"
+            className="h-11 w-full rounded-md border border-slate-300 bg-surface px-3 sm:w-64"
           />
         )}
         {!day.readOnly && stores.length > 1 && (
@@ -170,7 +170,7 @@ export function DayGrid({ day }: { day: MyDay }) {
       {/* Locked while saving, so nothing can change underneath the save. */}
       <div
         ref={tableRef}
-        className="w-full overflow-x-auto rounded-xl border border-slate-200 bg-white text-sm shadow-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="w-full overflow-x-auto rounded-xl border border-slate-200 bg-surface text-sm shadow-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         inert={save.isPending}
       >
         <table className="min-w-full border-separate border-spacing-0">
@@ -213,7 +213,7 @@ export function DayGrid({ day }: { day: MyDay }) {
         />
       )}
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white px-4 py-3 shadow-[0_-2px_8px_rgb(0_0_0/0.06)] lg:left-64 lg:px-8">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-surface px-4 py-3 shadow-[0_-2px_8px_rgb(0_0_0/0.06)] lg:left-64 lg:px-8">
         {save.error && (
           <div className="mb-2">
             <Alert>{save.error.message}</Alert>

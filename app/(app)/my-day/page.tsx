@@ -33,7 +33,7 @@ export default function MyDayPage() {
           value={date}
           max={latest}
           onChange={(e) => go(e.target.value)}
-          className="h-11 rounded-md border border-slate-300 bg-white px-3 text-base"
+          className="h-11 rounded-md border border-slate-300 bg-surface px-3 text-base"
         />
         <Button variant="outline" className="px-3" aria-label="Next day" disabled={date >= latest} onClick={() => go(addDays(date, 1))}>
           <ChevronRight size={18} />

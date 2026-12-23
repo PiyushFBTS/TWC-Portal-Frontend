@@ -137,7 +137,7 @@ export function SearchSelect({
           onKeyDown={onKeyDown}
           onBlur={() => setOpen(false)}
           className={cn(
-            'h-11 w-full rounded-md border bg-white py-0 pl-3 pr-9 text-base focus-visible:outline-2 focus-visible:outline-brand/40 disabled:bg-slate-100 disabled:text-slate-500',
+            'h-11 w-full rounded-md border bg-surface py-0 pl-3 pr-9 text-base focus-visible:outline-2 focus-visible:outline-brand/40 disabled:bg-slate-100 disabled:text-slate-500',
             error ? 'border-red-600' : 'border-slate-300',
             inputClassName,
           )}
@@ -150,7 +150,7 @@ export function SearchSelect({
           role="listbox"
           aria-label={label ?? ariaLabel}
           style={{ ...box, position: 'fixed' }}
-          className="z-50 max-h-64 overflow-auto rounded-md border border-slate-300 bg-white py-1 text-sm shadow-lg"
+          className="z-50 max-h-64 overflow-auto rounded-md border border-slate-300 bg-surface py-1 text-sm shadow-lg"
         >
           {shown.length === 0 && <li className="px-3 py-2 text-slate-600">No match</li>}
           {shown.map((o, i) => (
@@ -180,7 +180,7 @@ export function SearchSelect({
       )}
       <div id={notesId}>
         {hint && <p className="mt-1 text-sm text-slate-600">{hint}</p>}
-        {error && <p className="mt-1 text-sm text-red-700">{error}</p>}
+        {error && <p className="mt-1 text-sm text-red-800">{error}</p>}
       </div>
     </div>
   );

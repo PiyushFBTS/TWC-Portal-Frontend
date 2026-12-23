@@ -47,7 +47,7 @@ function SettingsForm({ values }: { values: Settings }) {
     <form
       noValidate
       onSubmit={form.handleSubmit((v) => save.mutate(v))}
-      className="mt-4 max-w-xl space-y-5 rounded-lg border border-slate-200 bg-white p-5"
+      className="mt-4 max-w-xl space-y-5 rounded-lg border border-slate-200 bg-surface p-5"
     >
       <div>
         <Field label="Backdate limit (days)" type="number" min={0} error={errors.BACKDATE_DAYS?.message} {...form.register('BACKDATE_DAYS')} />
@@ -117,7 +117,7 @@ function Months() {
                 (p.closed || p.hasEnded) && (
                   <Button
                     variant="ghost"
-                    className="-my-1.5 min-h-9 px-2 text-brand"
+                    className="-my-1.5 min-h-9 px-2 text-brand-ink"
                     onClick={() => {
                       toggle.reset();
                       setAsking(p);

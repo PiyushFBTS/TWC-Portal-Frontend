@@ -78,7 +78,7 @@ export function MultiSelect({ label, options, value, onChange, placeholder = 'Ch
         onClick={() => setOpen(!open)}
         id={`${uid}-button`}
         className={cn(
-          'flex h-11 w-full items-center justify-between gap-2 rounded-md border bg-white px-3 text-left text-base',
+          'flex h-11 w-full items-center justify-between gap-2 rounded-md border bg-surface px-3 text-left text-base',
           error ? 'border-red-600' : 'border-slate-300',
           value.length === 0 && 'text-slate-500',
         )}
@@ -88,7 +88,7 @@ export function MultiSelect({ label, options, value, onChange, placeholder = 'Ch
       </button>
 
       {open && (
-        <div className="absolute z-50 mt-1 w-full rounded-md border border-slate-300 bg-white shadow-lg">
+        <div className="absolute z-50 mt-1 w-full rounded-md border border-slate-300 bg-surface shadow-lg">
           <div className="space-y-2 border-b border-slate-200 p-2">
             <input
               type="search"
@@ -103,7 +103,7 @@ export function MultiSelect({ label, options, value, onChange, placeholder = 'Ch
                 type="button"
                 onClick={toggleAllShown}
                 disabled={shownIds.length === 0}
-                className="rounded px-2 py-1 font-medium text-brand hover:bg-brand-soft disabled:text-slate-400"
+                className="rounded px-2 py-1 font-medium text-brand-ink hover:bg-brand-soft disabled:text-slate-400"
               >
                 {allShownPicked ? 'Clear shown' : `Select all${query.trim() ? ' shown' : ''} (${shownIds.length})`}
               </button>
@@ -129,7 +129,7 @@ export function MultiSelect({ label, options, value, onChange, placeholder = 'Ch
                       aria-hidden
                       className={cn(
                         'flex size-5 flex-none items-center justify-center rounded border',
-                        picked ? 'border-brand bg-brand text-white' : 'border-slate-400 bg-white',
+                        picked ? 'border-brand bg-brand text-white' : 'border-slate-400 bg-surface',
                       )}
                     >
                       {picked && <Check size={14} />}
@@ -144,7 +144,7 @@ export function MultiSelect({ label, options, value, onChange, placeholder = 'Ch
       )}
 
       {hint && <p className="mt-1 text-sm text-slate-600">{hint}</p>}
-      {error && <p className="mt-1 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-1 text-sm text-red-800">{error}</p>}
     </div>
   );
 }

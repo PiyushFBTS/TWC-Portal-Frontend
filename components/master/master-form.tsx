@@ -137,7 +137,7 @@ function Notes({ id, hint, error }: { id?: string; hint?: string; error?: string
   return (
     <div id={id}>
       {hint && <p className="mt-1 text-sm text-slate-600">{hint}</p>}
-      {error && <p className="mt-1 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-1 text-sm text-red-800">{error}</p>}
     </div>
   );
 }

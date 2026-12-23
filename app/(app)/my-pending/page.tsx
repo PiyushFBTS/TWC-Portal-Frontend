@@ -49,7 +49,7 @@ export default function MyPendingPage() {
           setSearch(e.target.value);
           setPage(1);
         }}
-        className="my-4 h-11 w-full rounded-md border border-slate-300 bg-white px-3 sm:w-72"
+        className="my-4 h-11 w-full rounded-md border border-slate-300 bg-surface px-3 sm:w-72"
       />
       {list.error && <Alert>{list.error.message}</Alert>}
       {list.isLoading && (
@@ -60,13 +60,13 @@ export default function MyPendingPage() {
       {list.data && (
         <>
           {list.data.total === 0 && (
-            <p className="rounded-lg border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">
+            <p className="rounded-lg border border-slate-200 bg-surface p-6 text-center text-sm text-slate-600">
               {search.trim() ? 'Nothing is pending in stores that match your search.' : 'Nothing is pending.'}
             </p>
           )}
           <ul className="grid items-start gap-3 md:grid-cols-2 2xl:grid-cols-3">
             {list.data.data.map((item) => (
-              <li key={item.id} className="rounded-lg border border-slate-200 bg-white p-4">
+              <li key={item.id} className="rounded-lg border border-slate-200 bg-surface p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <h2 className="truncate font-medium">{item.storeName}</h2>
@@ -83,7 +83,7 @@ export default function MyPendingPage() {
                 <p className="mt-1 text-xs text-slate-600">Consultant: {item.doneBy?.name}</p>
                 <div className="mt-3 flex gap-2">
                   <Button onClick={() => setOpen({ kind: 'resolve', item })}>Resolve</Button>
-                  <Button variant="ghost" className="text-brand" onClick={() => setOpen({ kind: 'details', item })}>
+                  <Button variant="ghost" className="text-brand-ink" onClick={() => setOpen({ kind: 'details', item })}>
                     Details
                   </Button>
                 </div>

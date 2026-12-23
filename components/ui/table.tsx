@@ -8,7 +8,7 @@ export interface TableColumn<V> {
 
 export function Table<V extends { id: number | string }>({ caption, columns, rows, empty }: { caption: string; columns: TableColumn<V>[]; rows: V[]; empty: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+    <div className="overflow-x-auto rounded-lg border border-slate-200 bg-surface">
       <table className="w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="border-b border-slate-200 bg-slate-50">

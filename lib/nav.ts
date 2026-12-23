@@ -107,3 +107,7 @@ export function navFor(role: Role) {
 
 export const findNavItem = (pathname: string) =>
   NAV.flatMap((section) => section.items).find((item) => item.href === pathname);
+
+/** The section a screen belongs to, for breadcrumbs. */
+export const findNavSection = (pathname: string) =>
+  NAV.find((section) => section.items.some((item) => item.href === pathname));

@@ -8,8 +8,10 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { api, appPath } from '@/lib/api';
+import { usePageMeta } from '@/lib/use-page-meta';
 
 export default function LoginPage() {
+  usePageMeta('Sign in', 'Sign in to report store activities and view reports.');
   const form = useForm({ resolver: zodResolver(loginSchema), defaultValues: { email: '', password: '' } });
   const login = useMutation({
     mutationFn: (body: LoginInput) => api('/auth/login', { method: 'POST', body }),

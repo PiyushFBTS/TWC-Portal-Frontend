@@ -11,12 +11,14 @@ import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { api, ApiError, appPath } from '@/lib/api';
 import { useMe } from '@/lib/use-me';
+import { usePageMeta } from '@/lib/use-page-meta';
 
 const formSchema = changePasswordSchema
   .and(z.object({ confirm: z.string() }))
   .refine((v) => v.newPassword === v.confirm, { path: ['confirm'], message: 'Passwords do not match' });
 
 export default function ChangePasswordPage() {
+  usePageMeta('Change password', 'Set a new password for your account.');
   const me = useMe();
   const signOut = useSignOut();
   const form = useForm({

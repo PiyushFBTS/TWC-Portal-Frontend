@@ -17,7 +17,7 @@ import { queryOf } from '@/lib/reports';
 import type { Page, PendingRow } from '@/lib/shared';
 import { useMe } from '@/lib/use-me';
 
-const control = 'h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-base';
+const control = 'h-11 w-full rounded-md border border-slate-300 bg-surface px-3 text-base';
 const days = (n: number | null) => (n === null ? '' : ` (${n} ${n === 1 ? 'day' : 'days'})`);
 
 const COLUMNS: TableColumn<PendingRow>[] = [

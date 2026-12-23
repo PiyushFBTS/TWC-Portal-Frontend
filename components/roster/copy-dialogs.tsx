@@ -169,7 +169,7 @@ export function CopyWeekDialog({
             type="date"
             value={toDate}
             onChange={(e) => e.target.value && setToDate(e.target.value)}
-            className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-base sm:w-64"
+            className="h-11 w-full rounded-md border border-slate-300 bg-surface px-3 text-base sm:w-64"
           />
           <p className="mt-1.5 text-sm text-slate-600">
             {same ? 'Choose a different week.' : `Copies to ${rangeLabel(to.from, to.to)}. Any date in the week works.`}

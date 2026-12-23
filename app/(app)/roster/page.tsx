@@ -89,7 +89,7 @@ export default function RosterPage() {
         )}
       </header>
 
-      <div className="mb-4 flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-4 flex flex-col gap-3 rounded-lg border border-slate-200 bg-surface p-3 sm:flex-row sm:items-center sm:justify-between">
         <div role="group" aria-label="View" className="inline-flex w-fit rounded-lg bg-slate-100 p-1">
           <button type="button" aria-pressed={view === 'week'} className={segment(view === 'week')} onClick={() => setView('week')}>
             Week
@@ -128,7 +128,7 @@ export default function RosterPage() {
         </div>
       )}
 
-      <section aria-label="Days" className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+      <section aria-label="Days" className="overflow-hidden rounded-lg border border-slate-200 bg-surface">
         <div className="hidden grid-cols-[9rem_1fr_1fr_auto] gap-4 border-b border-slate-200 bg-slate-50 px-4 py-2 text-xs font-medium uppercase tracking-wide text-slate-600 sm:grid">
           <span>Day</span>
           {ROSTER_HALVES.map((h) => (

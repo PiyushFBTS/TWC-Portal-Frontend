@@ -4,13 +4,13 @@ import { cn } from '@/lib/utils';
 
 type Labelled = { label: string; error?: string; hint?: string };
 const box = (error?: string) =>
-  cn('w-full rounded-md border bg-white px-3 text-base focus-visible:outline-2 focus-visible:outline-brand/40', error ? 'border-red-600' : 'border-slate-300');
+  cn('w-full rounded-md border bg-surface px-3 text-base focus-visible:outline-2 focus-visible:outline-brand/40', error ? 'border-red-600' : 'border-slate-300');
 
 function Notes({ id, hint, error }: { id: string; hint?: string; error?: string }) {
   return (
     <div id={id}>
       {hint && <p className="mt-1 text-sm text-slate-600">{hint}</p>}
-      {error && <p className="mt-1 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-1 text-sm text-red-800">{error}</p>}
     </div>
   );
 }
