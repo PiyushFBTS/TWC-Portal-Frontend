@@ -87,6 +87,8 @@ export const postingLogQuerySchema = pageQuerySchema.extend({
   from: businessDateSchema.optional(),
   to: businessDateSchema.optional(),
   outcome: z.enum(POSTING_OUTCOMES).optional(),
+  /** Only sales or only physical documents. */
+  kind: z.enum(['SALES_POST', 'PHYSICAL']).optional(),
   /** Matches part of a document number or a store number. */
   search: z.string().trim().max(50).optional(),
 });

@@ -1,5 +1,5 @@
 import {
-  AlarmClock, CalendarCheck, CalendarDays, ClipboardList, FileClock, Gauge, History, House, Link2, ListChecks, type LucideIcon,
+  AlarmClock, CalendarCheck, CalendarDays, ClipboardList, FileCheck, FileClock, Gauge, History, House, Link2, ListChecks, type LucideIcon,
   MapPinned, MessageSquareWarning, ReceiptText, Settings, Store, Table2, UserCog, Users,
 } from 'lucide-react';
 import { can, type Permission, type Role } from './shared';
@@ -98,7 +98,12 @@ export const NAV: { title: string; items: NavItem[] }[] = [
     title: 'Admin',
     items: [
       { href: '/admin/users', label: 'Users', icon: UserCog, permission: 'users:manage' },
-      { href: '/admin/settings', label: 'Settings', icon: Settings, permission: 'settings:manage' },
+      { href: '/admin/settings', label: 'Settings', icon: Settings, permission: 'settings:manage' }
+    ],
+  },
+    {
+    title: 'Log',
+    items: [
       { href: '/admin/audit-log', label: 'Audit Log', icon: History, permission: 'audit:view' },
       {
         href: '/admin/posting-log',
@@ -106,6 +111,13 @@ export const NAV: { title: string; items: NavItem[] }[] = [
         icon: FileClock,
         permission: 'audit:view',
         description: 'Every document the store systems sent: saved, updated or rejected, with the store, date and reason.',
+      },
+      {
+        href: '/admin/physical-log',
+        label: 'Physical Log',
+        icon: FileCheck,
+        permission: 'audit:view',
+        description: 'Only the physical documents the store systems sent, and the calls to the physical posting endpoint, with the result of each.',
       },
     ],
   },

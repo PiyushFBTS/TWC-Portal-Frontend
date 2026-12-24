@@ -58,7 +58,11 @@ export const resolveSchema = z.object({
 });
 export type ResolveInput = z.output<typeof resolveSchema>;
 
-export const pendingQuerySchema = pageQuerySchema.extend({ search: z.string().trim().max(100).optional() });
+export const pendingQuerySchema = pageQuerySchema.extend({
+  search: z.string().trim().max(100).optional(),
+  /** Only pending items for this business date. Leave out to see every open item. */
+  date: businessDateSchema.optional(),
+});
 export type PendingQuery = z.output<typeof pendingQuerySchema>;
 
 interface Named {
